@@ -17,8 +17,24 @@
 <body>
     <br>
     <?php
-
     // INICIAR A CODIFICAÇÃO A PARTIR DAQUI
+        // 1 passo: capturar o ID que vai ser excluido
+
+        $id = $_GET["id"];
+
+        // 2 passo: contruir comando sql
+        $sql = $conexao->prepare("DELETE FROM tarefa WHERE id = ?");
+        $sql->bind_param("i", $id);
+
+        // 3 passo: executar SQL :P
+        
+        if($sql->execute()) {
+            echo "<h1> TAREFA REMOVIDA HAHAHAHA </h1>";
+        }
+        else {
+            echo "<h1> erro meu amor </h1>";
+        }
+
 
     ?>
 
